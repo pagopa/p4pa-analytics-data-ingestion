@@ -95,7 +95,6 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-restclient")
   implementation("org.springframework.boot:spring-boot-starter-validation")
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-  implementation("at.yawk.lz4:lz4-java:$lz4JavaVersion")
   implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
   implementation("org.springframework.boot:spring-boot-starter-actuator")
   implementation("org.springframework.boot:spring-boot-starter-aspectj")
@@ -115,7 +114,6 @@ dependencies {
   implementation("org.apache.kafka:kafka-clients:$kafkaClientVersion") {
     exclude(group = "org.xerial.snappy", module = "snappy-java")
   }
-  implementation ("org.apache.commons:commons-lang3:$commonsLang3Version")
   implementation("io.micrometer:micrometer-tracing-bridge-otel:$micrometerOtelBridgeVersion")
   implementation("io.micrometer:micrometer-registry-prometheus:$micrometerPrometheusVersion")
   implementation("org.openapitools:jackson-databind-nullable:$openApiToolsVersion")
