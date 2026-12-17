@@ -1,7 +1,5 @@
 package it.gov.pagopa.analytics.ingestion.event.dataevents;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import it.gov.pagopa.analytics.ingestion.event.dataevents.dto.*;
 import it.gov.pagopa.analytics.ingestion.exception.custom.WorkflowInternalErrorException;
 import it.gov.pagopa.analytics.ingestion.repository.AssessmentsClassificationRepository;
@@ -12,6 +10,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import static it.gov.pagopa.analytics.ingestion.event.dataevents.enums.DataEventType.*;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -36,7 +36,7 @@ class DataEventsConsumerTest {
   private final String expectedJsonPayload = "{\"eventId\":\"test-event-123\",\"eventType\":\"ASSESSMENTS_CLASSIFICATION\",\"payload\":{\"assessmentId\":\"3324\"}}";
 
   @Test
-  void givenAssessmentsClassificationEventTypeWhenAcceptThenVerify() throws JsonProcessingException {
+  void givenAssessmentsClassificationEventTypeWhenAcceptThenVerify() {
     // GIVEN
     DataEventDTO eventDTO = new DataEventDTO();
     eventDTO.setEventType(ASSESSMENTS_CLASSIFICATION);
@@ -51,7 +51,7 @@ class DataEventsConsumerTest {
   }
 
   @Test
-  void givenExportEventTypeWhenAcceptThenVerify() throws JsonProcessingException {
+  void givenExportEventTypeWhenAcceptThenVerify() {
     // GIVEN
     DataEventDTO eventDTO = new DataEventDTO();
     eventDTO.setEventType(EXPORT_FILE);
@@ -68,7 +68,7 @@ class DataEventsConsumerTest {
   }
 
   @Test
-  void givenIngestionEventTypeWhenAcceptThenVerify() throws JsonProcessingException {
+  void givenIngestionEventTypeWhenAcceptThenVerify() {
     // GIVEN
     DataEventDTO eventDTO = new DataEventDTO();
     eventDTO.setEventType(INGESTION);
@@ -85,12 +85,12 @@ class DataEventsConsumerTest {
   }
 
   @Test
-  void givenMalformedJsonWhenAcceptThenThrowWorkflowInternalErrorException() throws JsonProcessingException {
+  void givenMalformedJsonWhenAcceptThenThrowWorkflowInternalErrorException() {
     // GIVEN
     String malformedJson = "{ \"malformed\": json, }";
 
     when(objectMapper.readValue(malformedJson, DataEventDTO.class))
-      .thenThrow(new JsonProcessingException("Simulated JSON parsing error") {});
+      .thenThrow(new JacksonException("Simulated JSON parsing error") {});
 
     // WHEN / THEN
     assertThrows(WorkflowInternalErrorException.class, () -> dataEventsConsumer.accept(malformedJson));

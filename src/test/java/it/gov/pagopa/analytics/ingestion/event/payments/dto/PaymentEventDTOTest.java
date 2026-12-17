@@ -1,14 +1,13 @@
 package it.gov.pagopa.analytics.ingestion.event.payments.dto;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import it.gov.pagopa.analytics.ingestion.config.json.JsonConfig;
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.PaymentEventType;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.platform.commons.util.StringUtils;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.Arrays;
 import java.util.EnumMap;
@@ -39,7 +38,7 @@ class PaymentEventDTOTest {
     PaymentEventType.SEND_NOTIFICATION_ERROR
   );
 
-  private final ObjectMapper objectMapper = new JsonConfig().objectMapper();
+  private final ObjectMapper objectMapper = new JsonConfig().objectMapperJackson3();
 
   @Test
   void testExpectedMapIsCompleted() {
@@ -70,7 +69,7 @@ class PaymentEventDTOTest {
   }
 
   @Test
-  void testSerialization() throws JsonProcessingException {
+  void testSerialization() {
     DebtPositionDTO payload = new DebtPositionDTO();
     payload.setDebtPositionId(1L);
 
