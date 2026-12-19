@@ -1,7 +1,5 @@
 package it.gov.pagopa.analytics.ingestion.event.dataevents;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import it.gov.pagopa.analytics.ingestion.event.dataevents.dto.*;
 import it.gov.pagopa.analytics.ingestion.exception.custom.WorkflowInternalErrorException;
 import it.gov.pagopa.analytics.ingestion.model.AssessmentsClassification;
@@ -12,6 +10,8 @@ import it.gov.pagopa.analytics.ingestion.repository.ExportFileRepository;
 import it.gov.pagopa.analytics.ingestion.repository.IngestionRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.function.Consumer;
 
@@ -50,7 +50,7 @@ public class DataEventsConsumer implements Consumer<String> {
       } else {
         log.info("DataEvent skipped: {}", paymentEventDTO.getEventType());
       }
-    } catch (JsonProcessingException e) {
+    } catch (JacksonException e) {
       throw new WorkflowInternalErrorException("DataEvent deserialization error: "+e.getMessage());
     }
   }

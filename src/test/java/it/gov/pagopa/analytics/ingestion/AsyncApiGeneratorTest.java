@@ -3,7 +3,6 @@ package it.gov.pagopa.analytics.ingestion;
 import io.temporal.client.WorkflowClient;
 import io.temporal.client.schedules.ScheduleClient;
 import it.gov.pagopa.analytics.ingestion.wf.dptypeorg.DebtPositionTypeOrgsIngestionScheduler;
-import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.json.JsonAssert;
+import org.springframework.test.json.JsonComparator;
 import org.springframework.test.json.JsonCompareMode;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -38,7 +37,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
   "spring.temporal.enabled=false",
   "spring.temporal.connection.target="
 })
-@Slf4j
 class AsyncApiGeneratorTest {
 
   @Autowired
@@ -73,7 +71,7 @@ class AsyncApiGeneratorTest {
     if(Files.exists(asyncApiGeneratedPath)){
       String storedAsyncApi = Files.readString(asyncApiGeneratedPath);
       try {
-        JsonAssert.comparator(JsonCompareMode.STRICT).assertIsMatch(storedAsyncApi, asyncApiResult);
+        JsonComparator.of(JsonCompareMode.STRICT).assertIsMatch(storedAsyncApi, asyncApiResult);
         toStore=false;
       } catch (Throwable e){
         observedChanges = "\nObserved the following changes: " + e.getMessage();
